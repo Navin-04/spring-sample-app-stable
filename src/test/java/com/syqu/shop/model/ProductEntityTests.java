@@ -16,7 +16,6 @@ import javax.persistence.PersistenceException;
 import javax.validation.ConstraintViolationException;
 
 @RunWith(SpringRunner.class)
-@SpringBootTest
 @DataJpaTest
 public class ProductEntityTests {
     @Rule

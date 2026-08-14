@@ -15,7 +15,6 @@ import org.springframework.test.context.junit4.SpringRunner;
 import javax.validation.ConstraintViolationException;
 
 @RunWith(SpringRunner.class)
-@SpringBootTest
 @DataJpaTest
 public class UserEntityTests {
     @Rule

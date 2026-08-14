@@ -1,6 +1,7 @@
 package com.syqu.shop.controller;
 
 
+import com.syqu.shop.service.CategoryService;
 import com.syqu.shop.service.ProductService;
 import org.junit.Before;
 import org.junit.Test;
@@ -25,13 +26,16 @@ public class HomeControllerMvcTests {
     @MockBean
     private ProductService productService;
 
+    @MockBean
+    private CategoryService categoryService;
+
     @Before
     public void setUp() {
         InternalResourceViewResolver viewResolver = new InternalResourceViewResolver();
         viewResolver.setPrefix("/WEB-INF/jsp/view/");
         viewResolver.setSuffix(".jsp");
 
-        mockMvc = MockMvcBuilders.standaloneSetup(new HomeController(productService))
+        mockMvc = MockMvcBuilders.standaloneSetup(new HomeController(productService, categoryService))
                 .setViewResolvers(viewResolver)
                 .build();
     }

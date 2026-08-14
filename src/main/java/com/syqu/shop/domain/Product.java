@@ -2,6 +2,8 @@ package com.syqu.shop.domain;
 
 import lombok.Data;
 
+import org.hibernate.validator.constraints.URL;
+
 import javax.persistence.*;
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
@@ -32,6 +34,7 @@ public class Product {
     @NotEmpty
     private String description;
 
+    @URL
     @Column(name = "image")
     private String imageUrl;
 

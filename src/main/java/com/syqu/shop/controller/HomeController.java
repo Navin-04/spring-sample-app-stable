@@ -15,13 +15,12 @@ import java.util.List;
 @Controller
 public class HomeController {
     private final ProductService productService;
+    private final CategoryService categoryService;
 
     @Autowired
-    private CategoryService categoryService;
-
-    @Autowired
-    public HomeController(ProductService productService) {
+    public HomeController(ProductService productService, CategoryService categoryService) {
         this.productService = productService;
+        this.categoryService = categoryService;
     }
 
     @GetMapping(value = {"/","/index","/home"})
